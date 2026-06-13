@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Modern Task Management Dashboard</title>
+  <meta name="description" content="Manage your tasks efficiently with TaskFlow, a modern SaaS-style task management dashboard.">
+  <!-- Google Fonts - Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="app-header" id="appHeader">
+    <div class="nav-container">
+      <a href="#" class="logo" id="logoLink">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>TaskFlow</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#dashboard" class="nav-link active" id="navDash">Dashboard</a></li>
+          <li><a href="#tasks" class="nav-link" id="navTasks">Tasks</a></li>
+          <li><a href="#team" class="nav-link" id="navTeam">Team</a></li>
+          <li><a href="#settings" class="nav-link" id="navSettings">Settings</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Dark Mode Toggle Button -->
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <!-- Sun Icon (Light Mode) -->
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Moon Icon (Dark Mode) -->
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <!-- Hamburger Menu Trigger (Mobile) -->
+        <button id="mobileMenuBtn" class="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="bar bar-top"></span>
+          <span class="bar bar-mid"></span>
+          <span class="bar bar-bot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Menu (Overlay) -->
+  <div id="mobileMenu" class="mobile-menu-overlay" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <ul>
+        <li><a href="#dashboard" class="mobile-nav-link active" id="mNavDash">Dashboard</a></li>
+        <li><a href="#tasks" class="mobile-nav-link" id="mNavTasks">Tasks</a></li>
+        <li><a href="#team" class="mobile-nav-link" id="mNavTeam">Team</a></li>
+        <li><a href="#settings" class="mobile-nav-link" id="mNavSettings">Settings</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- App Layout Container -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Section -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-content">
+        <h2 class="sidebar-title">Categories</h2>
+        <nav class="category-nav" aria-label="Task Categories">
+          <ul id="categoryList">
+            <li>
+              <button class="category-btn active" data-category="All" id="catBtnAll">
+                <span class="cat-icon-wrapper grey">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                </span>
+                <span class="cat-name">All Tasks</span>
+                <span class="cat-badge" id="badgeAll">0</span>
+              </button>
+            </li>
+            <li>
+              <button class="category-btn" data-category="Work" id="catBtnWork">
+                <span class="cat-icon-wrapper blue">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+                </span>
+                <span class="cat-name">Work</span>
+                <span class="cat-badge" id="badgeWork">0</span>
+              </button>
+            </li>
+            <li>
+              <button class="category-btn" data-category="Personal" id="catBtnPersonal">
+                <span class="cat-icon-wrapper pink">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </span>
+                <span class="cat-name">Personal</span>
+                <span class="cat-badge" id="badgePersonal">0</span>
+              </button>
+            </li>
+            <li>
+              <button class="category-btn" data-category="Study" id="catBtnStudy">
+                <span class="cat-icon-wrapper green">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+                </span>
+                <span class="cat-name">Study</span>
+                <span class="cat-badge" id="badgeStudy">0</span>
+              </button>
+            </li>
+            <li>
+              <button class="category-btn" data-category="Shopping" id="catBtnShopping">
+                <span class="cat-icon-wrapper orange">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                </span>
+                <span class="cat-name">Shopping</span>
+                <span class="cat-badge" id="badgeShopping">0</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content" id="dashboard">
+      
+      <!-- Hero Section -->
+      <section class="hero-section" id="heroSec">
+        <div class="hero-text-block">
+          <h1 class="hero-title">Welcome Back, <span class="highlight">Dhiraj</span></h1>
+          <p class="hero-desc">You've got tasks to tackle today. Keep the momentum going and build something awesome!</p>
+        </div>
+        <div class="hero-actions-block">
+          <button class="btn btn-primary btn-icon" id="heroAddTaskBtn" aria-haspopup="dialog">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Task</span>
+          </button>
+          <a href="#tasksContainer" class="btn btn-secondary" id="heroViewTasksBtn">View Tasks</a>
+        </div>
+      </section>
+
+      <!-- Statistics Grid Section -->
+      <section class="stats-section" aria-label="Dashboard Statistics">
+        <div class="stats-grid">
+          <!-- Card 1: Total Tasks -->
+          <div class="stat-card" id="statCardTotal">
+            <div class="stat-icon-wrapper indigo-bg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M3 20v-8a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.97 2.3l-.66 3.4a2 2 0 0 0 1.97 2.3H16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.9a2 2 0 0 0-1.97 2.3l.66 3.4a2 2 0 0 1-1.97 2.3H5a2 2 0 0 1-2-2Z"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Tasks</span>
+              <h3 class="stat-value" id="valTotalTasks">0</h3>
+            </div>
+          </div>
+          <!-- Card 2: Completed Tasks -->
+          <div class="stat-card" id="statCardCompleted">
+            <div class="stat-icon-wrapper success-bg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Completed Tasks</span>
+              <h3 class="stat-value" id="valCompletedTasks">0</h3>
+            </div>
+          </div>
+          <!-- Card 3: Pending Tasks -->
+          <div class="stat-card" id="statCardPending">
+            <div class="stat-icon-wrapper warning-bg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Pending Tasks</span>
+              <h3 class="stat-value" id="valPendingTasks">0</h3>
+            </div>
+          </div>
+          <!-- Card 4: Due Today -->
+          <div class="stat-card" id="statCardDueToday">
+            <div class="stat-icon-wrapper danger-bg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Due Today</span>
+              <h3 class="stat-value" id="valDueToday">0</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Details Split (Tasks + Sidebar Category Progress) -->
+      <div class="dashboard-split" id="tasks">
+        
+        <!-- Left Side: Task List & Controls -->
+        <section class="task-management-section" aria-label="Task Management">
+          <div class="section-card">
+            <div class="card-header-actions">
+              <h2 class="section-card-title">Tasks Board</h2>
+              <button class="btn btn-primary btn-sm btn-icon" id="cardAddTaskBtn" aria-haspopup="dialog">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add Task</span>
+              </button>
+            </div>
+
+            <!-- Task Filters & Search Control Bar -->
+            <div class="control-bar">
+              <div class="search-box">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks">
+              </div>
+              <div class="filters-box">
+                <div class="select-wrapper">
+                  <select id="priorityFilter" aria-label="Filter by priority">
+                    <option value="All">All Priorities</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Task List Container -->
+            <div class="tasks-container" id="tasksContainer">
+              <!-- Loaded dynamically via script.js -->
+              <div class="loading-state" id="loadingState">
+                <div class="spinner"></div>
+                <p>Loading your productivity board...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Side: Progress Tracking & Category Overview -->
+        <section class="progress-tracking-section" aria-label="Progress Overview">
+          <div class="section-card progress-card">
+            <h2 class="section-card-title">Productivity Progress</h2>
+            
+            <div class="progress-details">
+              <div class="progress-header">
+                <span class="progress-percent-label" id="progressPercentage">0%</span>
+                <span class="progress-count-label" id="progressCounts">0 of 0 tasks completed</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="productivity-tips">
+              <div class="tip-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.886H3.88l4.917 3.573L6.887 18.35 12 14.776l5.113 3.573-1.91-5.89 4.917-3.573h-6.208L12 3Z"/></svg>
+              </div>
+              <div class="tip-text">
+                <h4 id="tipTitle">Productivity Quote</h4>
+                <p id="tipDesc">"Focus on being productive instead of busy." — Tim Ferriss</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Quick Legend & Mobile Categories Trigger -->
+          <div class="section-card legend-card">
+            <h3 class="legend-card-title">Task Distribution</h3>
+            <div class="distribution-list" id="distributionList">
+              <!-- Dynamically populated in JavaScript -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Task Form Modal (Overlay Backdrop) -->
+  <div class="modal-overlay" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Create New Task</h2>
+        <button class="modal-close-btn" id="closeModalBtn" aria-label="Close dialog">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="taskForm" novalidate>
+        <!-- Task Name -->
+        <div class="form-group">
+          <label for="taskName">Task Name <span class="required-asterisk">*</span></label>
+          <input type="text" id="taskName" name="taskName" placeholder="e.g. Design Dashboard Prototype" required>
+          <span class="error-message" id="nameError" aria-live="polite">Task name is required.</span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="taskDesc">Description</label>
+          <textarea id="taskDesc" name="taskDesc" rows="3" placeholder="Describe the details of this task..."></textarea>
+        </div>
+
+        <!-- Two Columns: Due Date and Category -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDueDate">Due Date <span class="required-asterisk">*</span></label>
+            <input type="date" id="taskDueDate" name="taskDueDate" required>
+            <span class="error-message" id="dateError" aria-live="polite">Please select a valid due date.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="taskCategory">Category <span class="required-asterisk">*</span></label>
+            <div class="select-wrapper">
+              <select id="taskCategory" name="taskCategory" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+                <option value="Shopping">Shopping</option>
+              </select>
+            </div>
+            <span class="error-message" id="categoryError" aria-live="polite">Please select a category.</span>
+          </div>
+        </div>
+
+        <!-- Priority Selection -->
+        <div class="form-group">
+          <label for="taskPriority">Priority <span class="required-asterisk">*</span></label>
+          <div class="select-wrapper">
+            <select id="taskPriority" name="taskPriority" required>
+              <option value="Low">Low Priority</option>
+              <option value="Medium" selected>Medium Priority</option>
+              <option value="High">High Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="hidden" id="taskIdField">
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskBtn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Footer Section -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo">TaskFlow</span>
+        <p class="footer-tagline">Streamline your workload, amplify your focus.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Contact & Connect</h4>
+        <div class="social-icons">
+          <!-- Github -->
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>
+          </a>
+          <!-- Twitter -->
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+        <p class="contact-email">support@taskflow.io</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TaskFlow Inc. Designed for Frontend Internship. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="js/script.js"></script>
+</body>
+</html>
